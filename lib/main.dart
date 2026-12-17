@@ -1,15 +1,22 @@
-import 'package:material_ui/material_ui.dart';
-
+import 'package:flutter/material.dart';
+import 'package:news_app/core/routes/app_routes.dart';
+import 'package:news_app/core/theme/app_them.dart';
+import 'screens/home_screen.dart';
 void main() {
-  runApp(const MyApp());
+  runApp( NewsApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class NewsApp  extends StatelessWidget {
+  const NewsApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-    home:
-    )
+      theme: AppTheme.lightTheme,
+      themeMode: .light,
+      initialRoute: AppRoutes.home,
+      routes: {AppRoutes.home:(context) => HomeScreen()
+      },
+      );
+  }
 }
